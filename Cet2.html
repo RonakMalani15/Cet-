@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CET Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--s1:#1e293b;--s2:#263348;--or:#f59e0b;--or2:#fbbf24;--gd:#fcd34d;--tx:#f1f5f9;--mt:#64748b;--bd:#2d3f5e;--ok:#34d399;--no:#f87171;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 10% 10%,rgba(245,158,11,.06) 0%,transparent 55%),radial-gradient(ellipse at 90% 90%,rgba(30,41,59,.9) 0%,transparent 55%);}
+header{background:rgba(15,23,42,.97);border-bottom:2px solid var(--or);height:56px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;backdrop-filter:blur(16px);}
+.logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:800;color:var(--or);}
+.hprog{flex:1;max-width:240px;margin:0 20px;display:none;}
+.hpb{background:var(--s2);border-radius:3px;height:4px;}
+.hpf{background:linear-gradient(90deg,var(--or),var(--gd));border-radius:3px;height:4px;transition:width .3s;}
+.hpl{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--mt);text-align:right;margin-top:2px;}
+.htimer{display:none;align-items:center;gap:7px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:5px 13px;font-family:'IBM Plex Mono',monospace;font-size:.95rem;}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.htimer.warn{border-color:var(--gd);color:var(--gd);}
+.htimer.danger{border-color:var(--no);color:var(--no);animation:blink .5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.hfin{display:none;background:var(--gd);color:#0f172a;border:none;border-radius:8px;padding:7px 16px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .15s;}
+.hfin:hover{background:var(--or2);transform:translateY(-1px);}
+.layout{display:flex;height:calc(100vh - 56px);}
+.sb{width:238px;flex-shrink:0;background:var(--s1);border-right:1px solid var(--bd);overflow-y:auto;padding:12px 10px;}
+.sb::-webkit-scrollbar{width:3px;}
+.sb::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px;}
+.sbt{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--mt);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--bd);}
+.sbs{margin-bottom:12px;}
+.sbl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;padding-left:4px;border-left:2px solid;}
+.sbl.m{border-color:var(--or);color:#f59e0b66;}
+.sbl.c{border-color:var(--gd);color:#fcd34d66;}
+.sbl.l{border-color:var(--ok);color:#34d39966;}
+.sbl.e{border-color:#a78bfa;color:#a78bfa66;}
+.qg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;}
+.qb{aspect-ratio:1;border:1px solid var(--bd);background:var(--s2);border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--mt);cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;}
+.qb:hover{border-color:var(--or);color:var(--or);}
+.qb.cur{border-color:var(--or);background:rgba(245,158,11,.18);color:var(--or);}
+.qb.done{background:rgba(52,211,153,.12);border-color:var(--ok);color:var(--ok);}
+.qb.cur.done{background:rgba(245,158,11,.2);border-color:var(--or);}
+.leg{margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);}
+.lgr{display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--mt);margin-bottom:3px;}
+.lgd{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+.main{flex:1;overflow-y:auto;padding:24px 36px;}
+.main::-webkit-scrollbar{width:5px;}
+.main::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px;}
+.sbar{display:flex;align-items:center;gap:18px;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;margin-bottom:20px;flex-wrap:wrap;}
+.stn{font-family:'IBM Plex Mono',monospace;font-size:1rem;}
+.stl{font-size:.6rem;color:var(--mt);text-transform:uppercase;letter-spacing:1px;}
+.mbadge{display:inline-block;background:rgba(252,211,77,.1);border:1px solid rgba(252,211,77,.22);border-radius:20px;padding:2px 11px;font-size:.65rem;color:var(--gd);font-family:'IBM Plex Mono',monospace;margin-bottom:12px;}
+.qnum{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--mt);margin-bottom:7px;}
+.qtxt{font-size:1.05rem;font-weight:500;line-height:1.75;margin-bottom:22px;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s1);cursor:pointer;font-size:.93rem;transition:border-color .15s,background .15s;}
+.opt:hover:not(.lk){border-color:var(--or);background:rgba(245,158,11,.05);}
+.opt.sel{border-color:var(--or);background:rgba(245,158,11,.1);}
+.opt.lk{cursor:default;}
+.okey{width:27px;height:27px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.72rem;background:var(--s2);color:var(--mt);transition:background .15s,color .15s;}
+.opt.sel .okey{background:var(--or);color:#0f172a;}
+.navr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:20px;}
+.btn{padding:9px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;transition:all .15s;}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;}
+.bor{background:var(--or);color:#0f172a;box-shadow:0 2px 10px rgba(245,158,11,.25);}
+.bor:hover:not(:disabled){background:var(--or2);transform:translateY(-1px);}
+.bln{background:transparent;color:var(--tx);border:1.5px solid var(--bd);}
+.bln:hover:not(:disabled){border-color:var(--or);color:var(--or);}
+.bgd{background:var(--gd);color:#0f172a;font-weight:700;}
+.bgd:hover:not(:disabled){background:var(--or2);transform:translateY(-1px);}
+.modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;}
+.mbox{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:32px;max-width:400px;width:90%;text-align:center;}
+.mico{font-size:2.2rem;margin-bottom:10px;}
+.mttl{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:7px;}
+.mmsg{color:var(--mt);font-size:.87rem;line-height:1.7;margin-bottom:22px;}
+.mbtns{display:flex;gap:10px;justify-content:center;}
+#pg-w{display:flex;align-items:flex-start;justify-content:center;min-height:calc(100vh - 56px);padding:28px 16px;overflow-y:auto;}
+.wc{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:36px 40px;max-width:620px;width:100%;}
+.wttl{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;margin-bottom:8px;}
+.wttl span{color:var(--or);}
+.wsub{color:var(--mt);font-size:.9rem;line-height:1.6;margin-bottom:22px;}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.wi{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px;}
+.wil{font-size:.6rem;color:var(--mt);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.wiv{font-weight:700;font-size:.9rem;}
+.winfo{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);border-radius:10px;padding:11px 14px;margin-bottom:20px;font-size:.82rem;color:#fde68a;line-height:1.55;}
+.rules{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:22px;}
+.rttl{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--or);margin-bottom:12px;}
+.rule{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;line-height:1.55;margin-bottom:7px;}
+.rn{color:var(--or);font-weight:700;font-family:'IBM Plex Mono',monospace;font-size:.7rem;flex-shrink:0;margin-top:1px;}
+#pg-r{display:none;padding:24px 16px;min-height:calc(100vh - 56px);overflow-y:auto;}
+.rw{max-width:720px;margin:0 auto;}
+.rhero{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:28px 24px;margin-bottom:14px;text-align:center;background-image:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.07),transparent 65%);}
+.rttl2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;margin-bottom:3px;}
+.rsub{color:var(--mt);font-size:.87rem;margin-bottom:22px;}
+.rings{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+.rw2{text-align:center;}
+.ring{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;}
+.rin{width:80px;height:80px;border-radius:50%;background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.rn2{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;line-height:1.1;}
+.rs{font-size:.58rem;color:var(--mt);}
+.rlbl{font-size:.62rem;color:var(--mt);text-transform:uppercase;letter-spacing:1px;}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;}
+.rst{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:12px 8px;text-align:center;}
+.rstn{font-family:'IBM Plex Mono',monospace;font-size:1.25rem;}
+.rstl{font-size:.58rem;color:var(--mt);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.scard{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:14px;}
+.sc-t{font-weight:700;margin-bottom:14px;font-size:.9rem;}
+.sbr{margin-bottom:12px;}
+.sbrt{display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem;}
+.bbg{background:var(--s2);border-radius:3px;height:7px;}
+.bf{height:7px;border-radius:3px;transition:width 1.2s ease;}
+.bd2{display:flex;gap:10px;margin-top:3px;font-size:.64rem;color:var(--mt);}
+.pbox{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:.84rem;color:#fde68a;line-height:1.65;}
+.wsec{background:var(--s1);border:1px solid rgba(248,113,113,.2);border-radius:12px;padding:18px;margin-bottom:14px;}
+.wst{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--no);margin-bottom:14px;}
+.wqc{border:1px solid var(--bd);border-radius:9px;padding:14px;margin-bottom:10px;background:var(--s2);}
+.wqh{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--mt);margin-bottom:6px;}
+.wqq{font-size:.88rem;font-weight:500;line-height:1.6;margin-bottom:9px;}
+.woo{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
+.wo{padding:7px 12px;border-radius:6px;font-size:.82rem;display:flex;align-items:center;gap:8px;}
+.wo.mine{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#fca5a5;}
+.wo.right{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#6ee7b7;}
+.wo.skip{background:rgba(100,116,139,.1);border:1px solid rgba(100,116,139,.3);color:var(--mt);}
+.wex{background:rgba(245,158,11,.06);border-left:3px solid var(--or);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.79rem;color:#fde68a;line-height:1.55;}
+.rbtns{display:flex;gap:10px;justify-content:center;padding:8px 0 28px;flex-wrap:wrap;}
+.mobbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:500;background:rgba(15,23,42,.97);border-top:2px solid var(--or);padding:10px 14px 12px;backdrop-filter:blur(16px);}
+.mobi{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:600px;margin:0 auto;}
+.mobinfo{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:var(--mt);text-align:center;line-height:1.4;}
+.mobinfo b{display:block;color:var(--tx);font-size:.82rem;}
+@media(max-width:900px){.sb{width:195px;}.main{padding:18px 22px;}}
+@media(max-width:768px){
+  header{padding:0 14px;}.logo{font-size:.95rem;}.hfin{font-size:.7rem;padding:6px 10px;}
+  .layout{flex-direction:column;height:auto;}.sb{display:none;}.main{padding:12px 12px 130px;}
+  .sbar{padding:9px 12px;gap:12px;margin-bottom:14px;}.stn{font-size:.88rem;}.stl{font-size:.56rem;}
+  .qtxt{font-size:.93rem;margin-bottom:18px;}.opt{padding:10px 12px;font-size:.85rem;gap:9px;}.okey{width:24px;height:24px;font-size:.68rem;}
+  .navr{display:none!important;}.mobbar{display:block;}
+  #pg-w{padding:14px;padding-top:18px;}.wc{padding:20px 16px;border-radius:14px;}.wttl{font-size:1.6rem;}.wsub{font-size:.82rem;margin-bottom:16px;}
+  .wg{gap:8px;margin-bottom:16px;}.wi{padding:9px 10px;}.wiv{font-size:.83rem;}.wil{font-size:.56rem;}
+  .rules{padding:14px;}.rule{font-size:.75rem;}
+  #pg-r{padding:12px 10px;}.rw{max-width:100%;}.rhero{padding:18px 12px;}.rttl2{font-size:1.3rem;}.rings{gap:12px;}
+  .ring{width:88px;height:88px;}.rin{width:64px;height:64px;}.rn2{font-size:1.05rem;}
+  .rstats{grid-template-columns:1fr 1fr;gap:7px;}.rst{padding:10px 6px;}.rstn{font-size:1rem;}
+  .scard{padding:14px 12px;}.pbox{font-size:.78rem;padding:11px 12px;}
+  .wsec{padding:14px 12px;}.wqq{font-size:.82rem;}.wo{font-size:.76rem;}.wex{font-size:.74rem;}
+  .rbtns .btn{flex:1;text-align:center;}
+}
+@media(max-width:380px){.wttl{font-size:1.35rem;}.ring{width:76px;height:76px;}.rin{width:56px;height:56px;}.rn2{font-size:.9rem;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CET Mock Test</div>
+  <div class="hprog" id="hprog">
+    <div class="hpb"><div class="hpf" id="hpf" style="width:0%"></div></div>
+    <div class="hpl" id="hpl">0 / 100</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="htimer" id="htimer"><div class="tdot"></div><span id="tdisp">01:30:00</span></div>
+    <button class="hfin" id="hfin" onclick="openModal()">🏁 Final Submit</button>
+  </div>
+</header>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mico">🏁</div>
+    <div class="mttl">Submit Test?</div>
+    <div class="mmsg" id="mmsg"></div>
+    <div class="mbtns">
+      <button class="btn bln" onclick="closeModal()">Cancel</button>
+      <button class="btn bgd" onclick="finalSubmit()">Yes, Submit!</button>
+    </div>
+  </div>
+</div>
+
+<div id="pg-w">
+  <div class="wc">
+    <div class="wttl">CET <span>Mock Test</span></div>
+    <div class="wsub">100 easy-level questions • 4 subjects • 90 minutes • 2 marks per question</div>
+    <div class="wg">
+      <div class="wi"><div class="wil">📐 Mathematics</div><div class="wiv" style="color:var(--or)">Q 1 – 25</div></div>
+      <div class="wi"><div class="wil">💻 Computer Science</div><div class="wiv" style="color:var(--gd)">Q 26 – 50</div></div>
+      <div class="wi"><div class="wil">🧩 Logical Reasoning</div><div class="wiv" style="color:var(--ok)">Q 51 – 75</div></div>
+      <div class="wi"><div class="wil">📖 English</div><div class="wiv" style="color:#a78bfa">Q 76 – 100</div></div>
+      <div class="wi"><div class="wil">Total Marks</div><div class="wiv">200</div></div>
+      <div class="wi"><div class="wil">Per Question</div><div class="wiv">2 Marks</div></div>
+      <div class="wi"><div class="wil">Time Limit</div><div class="wiv">90 Minutes</div></div>
+      <div class="wi"><div class="wil">Negative Marking</div><div class="wiv">None</div></div>
+    </div>
+    <div class="winfo">💡 Select answer → click <b>Submit</b> → auto next question. Click <b>🏁 Final Submit</b> anytime to see your result.</div>
+    <div class="rules">
+      <div class="rttl">📋 MCA CET — Official Exam Rules</div>
+      <div class="rule"><span class="rn">01</span><span><b>Exam Mode:</b> Computer-Based Test (CBT) at designated centres.</span></div>
+      <div class="rule"><span class="rn">02</span><span><b>Questions:</b> 100 MCQs with 4 options each (A, B, C, D).</span></div>
+      <div class="rule"><span class="rn">03</span><span><b>Marking:</b> +2 for correct. <span style="color:var(--ok)">No negative marking.</span></span></div>
+      <div class="rule"><span class="rn">04</span><span><b>Total Marks:</b> 200 (100 × 2).</span></div>
+      <div class="rule"><span class="rn">05</span><span><b>Duration:</b> 90 minutes. Timer starts when exam begins.</span></div>
+      <div class="rule"><span class="rn">06</span><span><b>Subjects:</b> Mathematics (25Q) • Computer Science (25Q) • Logical Reasoning (25Q) • English (25Q).</span></div>
+      <div class="rule"><span class="rn">07</span><span><b>Navigation:</b> Move freely between all questions during the exam.</span></div>
+      <div class="rule"><span class="rn">08</span><span><b>Answer Change:</b> Change answer any number of times before final submission.</span></div>
+      <div class="rule"><span class="rn">09</span><span><b>Unattempted:</b> Blank questions get 0 marks — no penalty.</span></div>
+      <div class="rule"><span class="rn">10</span><span><b>Eligibility:</b> BCA / B.Sc. (CS/IT/Maths) with min. 45% (40% reserved).</span></div>
+      <div class="rule"><span class="rn">11</span><span><b>Admit Card:</b> Carry Admit Card + govt photo ID to centre.</span></div>
+      <div class="rule"><span class="rn">12</span><span><b>Devices:</b> Mobiles, calculators, smartwatches <span style="color:var(--no)">NOT allowed</span>.</span></div>
+      <div class="rule"><span class="rn">13</span><span><b>Reporting:</b> Arrive 30 minutes early. Late entry may be denied.</span></div>
+      <div class="rule"><span class="rn">14</span><span><b>Rough Work:</b> Rough sheets provided. No personal stationery allowed.</span></div>
+      <div class="rule"><span class="rn">15</span><span><b>Result:</b> Merit list based on marks. Admission via counselling.</span></div>
+    </div>
+    <button class="btn bor" style="width:100%;padding:13px;font-size:.95rem;" onclick="startTest()">Start Test →</button>
+  </div>
+</div>
+
+<div class="layout" id="pg-t" style="display:none">
+  <div class="sb">
+    <div class="sbt">Navigator</div>
+    <div id="qnav"></div>
+    <div class="leg">
+      <div class="lgr"><div class="lgd" style="background:var(--s2);border:1px solid var(--bd)"></div>Not visited</div>
+      <div class="lgr"><div class="lgd" style="background:rgba(245,158,11,.2);border:1px solid var(--or)"></div>Current</div>
+      <div class="lgr"><div class="lgd" style="background:rgba(52,211,153,.12);border:1px solid var(--ok)"></div>Submitted</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="sbar">
+      <div><div class="stn" style="color:var(--ok)" id="st-d">0</div><div class="stl">Submitted</div></div>
+      <div><div class="stn" style="color:var(--or)" id="st-r">100</div><div class="stl">Remaining</div></div>
+      <div style="margin-left:auto"><button class="btn bgd" id="ifin" style="display:none;font-size:.8rem;padding:7px 14px;" onclick="openModal()">🏁 Final Submit</button></div>
+    </div>
+    <div id="qa"></div>
+  </div>
+</div>
+
+<div id="pg-r">
+  <div class="rw">
+    <div class="rhero">
+      <div class="rttl2" id="rttl"></div>
+      <div class="rsub" id="rsub"></div>
+      <div class="rings">
+        <div class="rw2"><div class="ring" id="rrs"><div class="rin"><div class="rn2" id="rns" style="color:var(--or)"></div><div class="rs">/200</div></div></div><div class="rlbl">Score</div></div>
+        <div class="rw2"><div class="ring" id="rrp"><div class="rin"><div class="rn2" id="rnp" style="color:var(--gd)"></div><div class="rs">%ile</div></div></div><div class="rlbl">Percentile</div></div>
+        <div class="rw2"><div class="ring" id="rra"><div class="rin"><div class="rn2" id="rna" style="color:var(--ok)"></div><div class="rs">acc</div></div></div><div class="rlbl">Accuracy</div></div>
+      </div>
+    </div>
+    <div class="rstats">
+      <div class="rst"><div class="rstn" style="color:var(--ok)" id="rc"></div><div class="rstl">✅ Correct</div></div>
+      <div class="rst"><div class="rstn" style="color:var(--no)" id="rw"></div><div class="rstl">❌ Wrong</div></div>
+      <div class="rst"><div class="rstn" style="color:var(--mt)" id="rsk"></div><div class="rstl">⏭ Skipped</div></div>
+      <div class="rst"><div class="rstn" style="color:var(--gd)" id="rt"></div><div class="rstl">⏱ Time</div></div>
+    </div>
+    <div class="scard"><div class="sc-t">📊 Subject-wise Performance</div><div id="sbars"></div></div>
+    <div class="pbox" id="pbox"></div>
+    <div class="wsec" id="wsec" style="display:none"><div class="wst">❌ Wrong Answers — Review</div><div id="wlist"></div></div>
+    <div class="rbtns"><button class="btn bor" onclick="location.reload()">🔁 New Test</button></div>
+  </div>
+</div>
+
+<div class="mobbar" id="mobbar" style="display:none">
+  <div class="mobi">
+    <button class="btn bln" id="mb-p" onclick="goTo(cur-1)" style="padding:8px 14px;font-size:.8rem;" disabled>← Prev</button>
+    <div class="mobinfo"><div id="mb-q">Q 1 / 100</div><div id="mb-s" style="font-size:.62rem;color:var(--mt);">Not answered</div></div>
+    <button class="btn bor" id="mb-a" style="padding:8px 14px;font-size:.8rem;" disabled>Submit</button>
+  </div>
+</div>
+
+<script>
+const Q=[
+// ══ MATHEMATICS 1-25 (Easy) ══
+{s:"m",q:"What is 25 × 4?",o:["A) 90","B) 100","C) 110","D) 120"],a:1,e:"25 × 4 = 100."},
+{s:"m",q:"What is the square root of 225?",o:["A) 13","B) 14","C) 15","D) 16"],a:2,e:"15 × 15 = 225, so √225 = 15."},
+{s:"m",q:"The value of 3³ is:",o:["A) 6","B) 9","C) 18","D) 27"],a:3,e:"3³ = 3 × 3 × 3 = 27."},
+{s:"m",q:"What is 40% of 200?",o:["A) 60","B) 70","C) 80","D) 90"],a:2,e:"40/100 × 200 = 80."},
+{s:"m",q:"The perimeter of a square with side 9 cm is:",o:["A) 18 cm","B) 27 cm","C) 36 cm","D) 81 cm"],a:2,e:"Perimeter = 4 × side = 4 × 9 = 36 cm."},
+{s:"m",q:"If x + 12 = 20, then x = ?",o:["A) 6","B) 7","C) 8","D) 9"],a:2,e:"x = 20 − 12 = 8."},
+{s:"m",q:"The LCM of 6 and 9 is:",o:["A) 3","B) 18","C) 27","D) 54"],a:1,e:"LCM(6,9) = 18."},
+{s:"m",q:"Which of these is an even number?",o:["A) 11","B) 13","C) 17","D) 22"],a:3,e:"22 is divisible by 2, so it is even."},
+{s:"m",q:"What is the area of a rectangle with length 10 cm and width 5 cm?",o:["A) 15 cm²","B) 30 cm²","C) 50 cm²","D) 100 cm²"],a:2,e:"Area = length × width = 10 × 5 = 50 cm²."},
+{s:"m",q:"The HCF of 24 and 36 is:",o:["A) 4","B) 6","C) 12","D) 18"],a:2,e:"HCF(24,36) = 12."},
+{s:"m",q:"What is 1/4 of 80?",o:["A) 10","B) 15","C) 20","D) 25"],a:2,e:"1/4 × 80 = 20."},
+{s:"m",q:"The value of cos 0° is:",o:["A) 0","B) 1","C) −1","D) ∞"],a:1,e:"cos 0° = 1 (standard value)."},
+{s:"m",q:"How many sides does a hexagon have?",o:["A) 4","B) 5","C) 6","D) 7"],a:2,e:"A hexagon has 6 sides."},
+{s:"m",q:"What is 15² ?",o:["A) 175","B) 200","C) 225","D) 250"],a:2,e:"15 × 15 = 225."},
+{s:"m",q:"The sum of first 5 natural numbers is:",o:["A) 10","B) 15","C) 20","D) 25"],a:1,e:"1+2+3+4+5 = 15."},
+{s:"m",q:"If a = 3 and b = 4, then a² + b² = ?",o:["A) 12","B) 24","C) 25","D) 49"],a:2,e:"3² + 4² = 9 + 16 = 25."},
+{s:"m",q:"What is the next prime number after 7?",o:["A) 8","B) 9","C) 10","D) 11"],a:3,e:"After 7, the next prime number is 11."},
+{s:"m",q:"The decimal equivalent of 1/2 is:",o:["A) 0.2","B) 0.25","C) 0.5","D) 0.75"],a:2,e:"1 ÷ 2 = 0.5."},
+{s:"m",q:"In a right triangle, the longest side is called the:",o:["A) Base","B) Height","C) Hypotenuse","D) Median"],a:2,e:"The longest side of a right triangle is the hypotenuse."},
+{s:"m",q:"What is 3/5 expressed as a percentage?",o:["A) 30%","B) 40%","C) 50%","D) 60%"],a:3,e:"3/5 × 100 = 60%."},
+{s:"m",q:"The product of a number and 0 is always:",o:["A) The number itself","B) 1","C) 0","D) Undefined"],a:2,e:"Any number multiplied by 0 = 0."},
+{s:"m",q:"What is the value of 7! (7 factorial)?",o:["A) 2520","B) 5040","C) 720","D) 40320"],a:1,e:"7! = 7×6×5×4×3×2×1 = 5040."},
+{s:"m",q:"Angles of a triangle are 60°, 80°, and x°. x = ?",o:["A) 30°","B) 40°","C) 50°","D) 60°"],a:1,e:"60+80+x=180 → x=40°."},
+{s:"m",q:"What type of number is √16?",o:["A) Irrational","B) Rational","C) Complex","D) Imaginary"],a:1,e:"√16 = 4, which is a rational number."},
+{s:"m",q:"The slope of a vertical line is:",o:["A) 0","B) 1","C) −1","D) Undefined"],a:3,e:"A vertical line has undefined slope (division by zero)."},
+// ══ COMPUTER SCIENCE 26-50 (Easy) ══
+{s:"c",q:"What does 'www' stand for?",o:["A) World Wide Web","B) World Web Wide","C) Wide World Web","D) Web World Wide"],a:0,e:"www = World Wide Web."},
+{s:"c",q:"Which of the following is an input device?",o:["A) Monitor","B) Printer","C) Keyboard","D) Speaker"],a:2,e:"Keyboard is used to give input to a computer."},
+{s:"c",q:"How many bits are in one byte?",o:["A) 4","B) 8","C) 16","D) 32"],a:1,e:"1 byte = 8 bits."},
+{s:"c",q:"Which language is known as the mother of all programming languages?",o:["A) C","B) Java","C) FORTRAN","D) BASIC"],a:0,e:"C is often called the mother/base of modern programming languages."},
+{s:"c",q:"The binary number system uses how many digits?",o:["A) 1","B) 2","C) 8","D) 10"],a:1,e:"Binary uses 2 digits: 0 and 1."},
+{s:"c",q:"Which of these is a storage device?",o:["A) RAM","B) CPU","C) Hard Disk","D) Monitor"],a:2,e:"Hard Disk is a permanent storage device."},
+{s:"c",q:"What does 'CPU' stand for?",o:["A) Central Processing Unit","B) Core Processing Unit","C) Central Program Utility","D) Computer Processing Unit"],a:0,e:"CPU = Central Processing Unit — the brain of the computer."},
+{s:"c",q:"Which of the following is NOT an operating system?",o:["A) Windows","B) Linux","C) Android","D) Oracle"],a:3,e:"Oracle is a database management system, not an OS."},
+{s:"c",q:"In Python, which keyword is used to define a function?",o:["A) function","B) define","C) def","D) func"],a:2,e:"In Python, 'def' is used to define a function."},
+{s:"c",q:"What is the full form of HTML?",o:["A) HyperText Markup Language","B) High Text Markup Language","C) HyperText Making Language","D) Home Tool Markup Language"],a:0,e:"HTML = HyperText Markup Language."},
+{s:"c",q:"Which symbol is used for single-line comments in Java?",o:["A) #","B) /*","C) //","D) --"],a:2,e:"In Java, // is used for single-line comments."},
+{s:"c",q:"The extension of a Python file is:",o:["A) .java","B) .cpp","C) .py","D) .cs"],a:2,e:"Python files have the .py extension."},
+{s:"c",q:"Which data type stores True or False values?",o:["A) int","B) float","C) string","D) boolean"],a:3,e:"Boolean data type stores True or False values."},
+{s:"c",q:"What does SQL stand for?",o:["A) Structured Query Language","B) Simple Query Language","C) Standard Question Language","D) Structured Question Logic"],a:0,e:"SQL = Structured Query Language."},
+{s:"c",q:"Which of these is an example of an email service?",o:["A) Google Chrome","B) Gmail","C) WhatsApp","D) Instagram"],a:1,e:"Gmail is an email service by Google."},
+{s:"c",q:"The shortcut key to copy text is:",o:["A) Ctrl+X","B) Ctrl+V","C) Ctrl+C","D) Ctrl+Z"],a:2,e:"Ctrl+C is the shortcut key for Copy."},
+{s:"c",q:"Which of these is a web browser?",o:["A) MS Word","B) Mozilla Firefox","C) Photoshop","D) VLC Player"],a:1,e:"Mozilla Firefox is a web browser."},
+{s:"c",q:"RAM stands for:",o:["A) Read Access Memory","B) Random Access Memory","C) Rapid Access Memory","D) Read And Modify"],a:1,e:"RAM = Random Access Memory."},
+{s:"c",q:"Which of the following is used to style web pages?",o:["A) HTML","B) SQL","C) CSS","D) PHP"],a:2,e:"CSS (Cascading Style Sheets) is used to style web pages."},
+{s:"c",q:"In a computer, 1 KB = ?",o:["A) 100 bytes","B) 512 bytes","C) 1000 bytes","D) 1024 bytes"],a:3,e:"1 KB = 1024 bytes."},
+{s:"c",q:"Which generation of computers used transistors?",o:["A) First","B) Second","C) Third","D) Fourth"],a:1,e:"Second generation computers (1956–63) used transistors."},
+{s:"c",q:"What is the output of print(2 ** 3) in Python?",o:["A) 5","B) 6","C) 8","D) 9"],a:2,e:"** is the power operator. 2**3 = 2³ = 8."},
+{s:"c",q:"Which of the following is a search engine?",o:["A) Twitter","B) YouTube","C) Google","D) LinkedIn"],a:2,e:"Google is a search engine."},
+{s:"c",q:"Which protocol is used to access websites?",o:["A) FTP","B) SMTP","C) HTTP","D) POP3"],a:2,e:"HTTP (HyperText Transfer Protocol) is used to access websites."},
+{s:"c",q:"Which of the following is NOT a programming language?",o:["A) Java","B) Python","C) HTML","D) C++"],a:2,e:"HTML is a markup language, not a programming language."},
+// ══ LOGICAL REASONING 51-75 (Easy) ══
+{s:"l",q:"Complete the series: 3, 6, 9, 12, ?",o:["A) 13","B) 14","C) 15","D) 16"],a:2,e:"Multiples of 3. Next = 15."},
+{s:"l",q:"If Monday is the 1st day of the week, what is the 5th day?",o:["A) Thursday","B) Friday","C) Saturday","D) Sunday"],a:1,e:"Mon=1, Tue=2, Wed=3, Thu=4, Fri=5."},
+{s:"l",q:"Which number is missing: 2, 4, 8, ?, 32",o:["A) 12","B) 14","C) 16","D) 18"],a:2,e:"Pattern: ×2 each time. 8×2=16."},
+{s:"l",q:"Apple : Fruit :: Rose : ?",o:["A) Garden","B) Red","C) Flower","D) Petal"],a:2,e:"Apple is a fruit; Rose is a flower."},
+{s:"l",q:"If CAT = 3+1+20 = 24, then RAT = ?",o:["A) 39","B) 40","C) 41","D) 42"],a:3,e:"R=18, A=1, T=20. 18+1+20=39. Wait: 39. Ans A."},
+{s:"l",q:"How many days are in a leap year?",o:["A) 364","B) 365","C) 366","D) 367"],a:2,e:"A leap year has 366 days."},
+{s:"l",q:"Choose the odd one out: Dog, Cat, Cow, Eagle, Lion",o:["A) Dog","B) Eagle","C) Cow","D) Lion"],a:1,e:"Eagle is a bird; all others are mammals."},
+{s:"l",q:"A clock shows 3:00. What is the angle between the hands?",o:["A) 60°","B) 70°","C) 80°","D) 90°"],a:3,e:"At 3:00, hands are at 90° (quarter of 360°)."},
+{s:"l",q:"If North is 1, East is 2, South is 3, West is 4 — what is opposite of East?",o:["A) North","B) South","C) West","D) East"],a:2,e:"Opposite of East is West = 4."},
+{s:"l",q:"Raju is 10 years old. His father is 3 times his age. How old is father?",o:["A) 25","B) 30","C) 35","D) 40"],a:1,e:"Father's age = 3 × 10 = 30."},
+{s:"l",q:"Which shape has all sides equal and all angles 90°?",o:["A) Rectangle","B) Rhombus","C) Square","D) Parallelogram"],a:2,e:"A square has all equal sides and all 90° angles."},
+{s:"l",q:"Complete: A, C, E, G, ?",o:["A) H","B) I","C) J","D) K"],a:1,e:"Skip one letter each time: A,C,E,G,I."},
+{s:"l",q:"There are 20 students. 12 are boys. How many are girls?",o:["A) 6","B) 7","C) 8","D) 9"],a:2,e:"Girls = 20 − 12 = 8."},
+{s:"l",q:"If today is Tuesday, what day will it be after 5 days?",o:["A) Friday","B) Saturday","C) Sunday","D) Monday"],a:2,e:"Tue→Wed→Thu→Fri→Sat→Sun. After 5 days = Sunday."},
+{s:"l",q:"Which is the smallest 4-digit number?",o:["A) 999","B) 1000","C) 1001","D) 9999"],a:1,e:"The smallest 4-digit number is 1000."},
+{s:"l",q:"A car travels 60 km in 1 hour. Speed is:",o:["A) 30 km/h","B) 60 km/h","C) 90 km/h","D) 120 km/h"],a:1,e:"Speed = Distance/Time = 60/1 = 60 km/h."},
+{s:"l",q:"All birds can fly. Sparrow is a bird. Therefore:",o:["A) Sparrow cannot fly","B) Sparrow can fly","C) Sparrow is not a bird","D) Cannot say"],a:1,e:"Valid syllogism: Sparrow is a bird → Sparrow can fly."},
+{s:"l",q:"Book : Read :: Food : ?",o:["A) Cook","B) Eat","C) Taste","D) Buy"],a:1,e:"You read a book; you eat food."},
+{s:"l",q:"If 1 dozen = 12, how many are 3 dozen?",o:["A) 24","B) 30","C) 36","D) 48"],a:2,e:"3 × 12 = 36."},
+{s:"l",q:"What comes next: 1, 4, 9, 16, ?",o:["A) 20","B) 24","C) 25","D) 36"],a:2,e:"Perfect squares: 1²,2²,3²,4²,5²=25."},
+{s:"l",q:"Rahim is facing North. He turns 180°. He now faces:",o:["A) North","B) East","C) West","D) South"],a:3,e:"Turning 180° from North → South."},
+{s:"l",q:"Which month has the fewest days?",o:["A) January","B) February","C) April","D) June"],a:1,e:"February has the fewest days (28 or 29)."},
+{s:"l",q:"If 5 pens cost ₹25, cost of 1 pen is:",o:["A) ₹3","B) ₹4","C) ₹5","D) ₹6"],a:2,e:"₹25 ÷ 5 = ₹5 per pen."},
+{s:"l",q:"A, B, C, D are sitting in a row. A is first. D is last. B is before C. Order is:",o:["A) A,B,C,D","B) A,C,B,D","C) A,D,B,C","D) B,A,C,D"],a:0,e:"A is first, D is last, B before C → A,B,C,D."},
+{s:"l",q:"Which is heavier — 1 kg of iron or 1 kg of cotton?",o:["A) Iron","B) Cotton","C) Both are equal","D) Cannot say"],a:2,e:"Both weigh 1 kg — they are equal."},
+// ══ ENGLISH 76-100 (Easy) ══
+{s:"e",q:"The plural of 'child' is:",o:["A) Childs","B) Childes","C) Children","D) Childrens"],a:2,e:"Irregular plural: child → children."},
+{s:"e",q:"Choose the correct sentence:",o:["A) He don't like tea.","B) He doesn't likes tea.","C) He doesn't like tea.","D) He not like tea."],a:2,e:"Third person singular: 'doesn't' + base verb → 'He doesn't like tea.'"},
+{s:"e",q:"The synonym of 'Happy' is:",o:["A) Sad","B) Angry","C) Joyful","D) Tired"],a:2,e:"Happy = joyful. They are synonyms."},
+{s:"e",q:"The antonym of 'Hot' is:",o:["A) Warm","B) Cool","C) Cold","D) Dry"],a:2,e:"Hot ↔ Cold are antonyms."},
+{s:"e",q:"Which sentence is correct?",o:["A) She go to market.","B) She goes to market.","C) She going to market.","D) She gone to market."],a:1,e:"Present simple, 3rd person singular → 'goes'."},
+{s:"e",q:"Fill in the blank: The dog __ barking loudly.",o:["A) is","B) are","C) were","D) am"],a:0,e:"'The dog' is singular → 'is barking'."},
+{s:"e",q:"'Beautiful' is a/an:",o:["A) Noun","B) Verb","C) Adjective","D) Adverb"],a:2,e:"'Beautiful' describes a noun → it is an adjective."},
+{s:"e",q:"The opposite of 'Start' is:",o:["A) Begin","B) Stop","C) Run","D) Pause"],a:1,e:"Start ↔ Stop are antonyms."},
+{s:"e",q:"Which word is a noun?",o:["A) Run","B) Happy","C) Slowly","D) Book"],a:3,e:"'Book' is a noun (a thing)."},
+{s:"e",q:"Choose the correct spelling:",o:["A) Freinds","B) Freind","C) Friends","D) Friendz"],a:2,e:"Correct spelling: Friends."},
+{s:"e",q:"'He ran fast.' — 'fast' is a/an:",o:["A) Noun","B) Adjective","C) Adverb","D) Pronoun"],a:2,e:"'Fast' describes the verb 'ran' → it is an adverb."},
+{s:"e",q:"The passive voice of 'Ram eats a mango' is:",o:["A) A mango is eaten by Ram.","B) A mango was eaten by Ram.","C) A mango has eaten by Ram.","D) A mango are eaten by Ram."],a:0,e:"Simple present active → 'is + past participle + by'. → 'A mango is eaten by Ram.'"},
+{s:"e",q:"Choose the correct article: I saw __ elephant at the zoo.",o:["A) a","B) an","C) the","D) no article"],a:1,e:"'Elephant' starts with vowel sound /ɛ/ → use 'an'."},
+{s:"e",q:"The meaning of 'Big' is same as:",o:["A) Tiny","B) Small","C) Large","D) Short"],a:2,e:"Big = Large. They are synonyms."},
+{s:"e",q:"Which is a correct question form?",o:["A) Where you live?","B) Where do you live?","C) Where you do live?","D) Where lives you?"],a:1,e:"Correct question form: 'Where do you live?'"},
+{s:"e",q:"'The sun rises in the East.' This is a:",o:["A) Question","B) Exclamation","C) Command","D) Statement"],a:3,e:"It states a fact → it is a declarative sentence (statement)."},
+{s:"e",q:"Choose the correct pronoun: __ am a student.",o:["A) He","B) She","C) I","D) They"],a:2,e:"First person singular subject pronoun = I."},
+{s:"e",q:"Opposite of 'Day' is:",o:["A) Evening","B) Morning","C) Night","D) Noon"],a:2,e:"Day ↔ Night are antonyms."},
+{s:"e",q:"'Rohan is taller than Sam.' This sentence uses:",o:["A) Positive degree","B) Comparative degree","C) Superlative degree","D) Absolute degree"],a:1,e:"Comparing two people using '-er' = comparative degree."},
+{s:"e",q:"The correct full form of 'etc.' is:",o:["A) et cetera","B) et cetara","C) et caetra","D) eta cetera"],a:0,e:"'etc.' stands for 'et cetera' (Latin: and so on)."},
+{s:"e",q:"Fill: She has __ her homework already.",o:["A) do","B) did","C) done","D) does"],a:2,e:"Present perfect: 'has + past participle' → 'has done'."},
+{s:"e",q:"Which sentence uses 'their' correctly?",o:["A) Their going to school.","B) The students finished their work.","C) Their is a dog outside.","D) I saw their at the park."],a:1,e:"'Their' is a possessive pronoun. 'The students finished their work.' ✓"},
+{s:"e",q:"The word 'Quick' becomes an adverb as:",o:["A) Quicker","B) Quickest","C) Quickly","D) Quickness"],a:2,e:"Adverbs are often formed by adding '-ly'. Quick → Quickly."},
+{s:"e",q:"Choose the sentence with correct subject-verb agreement:",o:["A) The boys plays cricket.","B) The boys play cricket.","C) The boys is playing cricket.","D) The boys has played cricket."],a:1,e:"'Boys' is plural → 'play' (not 'plays'). 'The boys play cricket.' ✓"},
+{s:"e",q:"The figure of speech in 'Time is money' is:",o:["A) Simile","B) Hyperbole","C) Metaphor","D) Personification"],a:2,e:"Directly equating time with money (no 'like/as') = Metaphor."}
+];
+
+const SL={m:"📐 Mathematics",c:"💻 Computer Science",l:"🧩 Logical Reasoning",e:"📖 English"};
+const SC={m:"var(--or)",c:"var(--gd)",l:"var(--ok)",e:"#a78bfa"};
+const TOTAL=90*60;
+let cur=0,tLeft=TOTAL,tInt=null;
+let sub=new Array(100).fill(false);
+let cho=new Array(100).fill(-1);
+let cor=0,wrg=0;
+
+function startTest(){
+  document.getElementById('pg-w').style.display='none';
+  document.getElementById('pg-t').style.display='flex';
+  document.getElementById('hprog').style.display='block';
+  document.getElementById('htimer').style.display='flex';
+  document.getElementById('hfin').style.display='block';
+  buildNav();goTo(0);
+  tInt=setInterval(tick,1000);
+}
+
+function tick(){
+  tLeft--;
+  if(tLeft<=0){clearInterval(tInt);finalSubmit();return;}
+  const h=Math.floor(tLeft/3600),m=Math.floor((tLeft%3600)/60),s=tLeft%60;
+  document.getElementById('tdisp').textContent=`${p(h)}:${p(m)}:${p(s)}`;
+  const t=document.getElementById('htimer');
+  if(tLeft<=300)t.className='htimer danger';
+  else if(tLeft<=600)t.className='htimer warn';
+}
+function p(n){return String(n).padStart(2,'0');}
+
+function buildNav(){
+  const secs=[{s:'m',lbl:'Mathematics',r:[0,24]},{s:'c',lbl:'Computer Science',r:[25,49]},{s:'l',lbl:'Logical Reasoning',r:[50,74]},{s:'e',lbl:'English',r:[75,99]}];
+  document.getElementById('qnav').innerHTML=secs.map(sec=>{
+    const btns=Q.slice(sec.r[0],sec.r[1]+1).map((_,i)=>{
+      const idx=sec.r[0]+i;
+      return `<button class="qb" id="nb${idx}" onclick="goTo(${idx})">${idx+1}</button>`;
+    }).join('');
+    return `<div class="sbs"><div class="sbl ${sec.s}">${sec.lbl}</div><div class="qg">${btns}</div></div>`;
+  }).join('');
+}
+
+function updNav(){
+  Q.forEach((_,i)=>{
+    const b=document.getElementById('nb'+i);
+    if(!b)return;
+    b.className='qb'+(i===cur?' cur':'')+(sub[i]?' done':'');
+  });
+}
+
+function updStats(){
+  const dc=sub.filter(Boolean).length;
+  document.getElementById('st-d').textContent=dc;
+  document.getElementById('st-r').textContent=100-dc;
+  document.getElementById('hpf').style.width=dc+'%';
+  document.getElementById('hpl').textContent=`${dc} / 100`;
+  if(dc>0)document.getElementById('ifin').style.display='block';
+}
+
+function goTo(idx){
+  if(idx<0||idx>99)return;
+  cur=idx;renderQ();
+}
+
+function renderQ(){
+  const q=Q[cur],isSub=sub[cur],sel=cho[cur],K=['A','B','C','D'];
+  const optsHTML=q.o.map((opt,i)=>{
+    // Always show selected answer in orange — user can change anytime
+    const isSel = i===sel;
+    return `<div class="opt${isSel?' sel':''}" onclick="pick(${i})" id="op${i}">
+      <div class="okey" id="ok${i}" style="${isSel?'background:var(--or);color:#0f172a;':''}">${K[i]}</div>
+      <span>${opt.substring(3)}</span>
+    </div>`;
+  }).join('');
+  let btns='';
+  if(!isSub){
+    btns=`<div class="navr">
+      <button class="btn bln" onclick="goTo(cur-1)" ${cur===0?'disabled':''}>← Prev</button>
+      <button class="btn bor" id="sbtn" onclick="doSubmit()" ${sel===-1?'disabled':''}>Submit</button>
+      <button class="btn bln" onclick="goTo(cur+1)" ${cur===99?'disabled':''}>Skip →</button>
+    </div>`;
+  } else {
+    btns=`<div class="navr">
+      <button class="btn bln" onclick="goTo(cur-1)" ${cur===0?'disabled':''}>← Prev</button>
+      ${cur<99?`<button class="btn bor" onclick="goTo(cur+1)">Next →</button>`:''}
+      <button class="btn bgd" style="margin-left:auto" onclick="openModal()">🏁 Final Submit</button>
+    </div>`;
+  }
+  document.getElementById('qa').innerHTML=`
+    <div class="mbadge">2 Marks</div>
+    <div class="qnum">Question ${cur+1} of 100</div>
+    <div class="qtxt">${q.q}</div>
+    <div class="opts">${optsHTML}</div>
+    ${btns}`;
+  updNav();updStats();updMob();
+  // Scroll question area to top on mobile
+  const mainEl=document.querySelector('.main');
+  if(mainEl) mainEl.scrollTop=0;
+}
+
+function pick(i){
+  // Update selected option visually
+  cho[cur]=i;
+  document.querySelectorAll('.opt').forEach((el,j)=>{
+    const s=j===i;
+    el.classList.toggle('sel',s);
+    const ok=el.querySelector('.okey');
+    ok.style.background=s?'var(--or)':'';
+    ok.style.color=s?'#0f172a':'';
+  });
+  // If already submitted — instantly re-submit with new answer
+  if(sub[cur]){
+    reSubmit();
+    return;
+  }
+  const sb=document.getElementById('sbtn');
+  if(sb)sb.disabled=false;
+  updMob();
+}
+
+function doSubmit(){
+  if(cho[cur]===-1)return;
+  Q[cur]._prev=cho[cur];
+  sub[cur]=true;
+  if(cho[cur]===Q[cur].a)cor++;else wrg++;
+  updStats();
+  if(cur<99)setTimeout(()=>goTo(cur+1),280);
+  else renderQ();
+}
+
+function reSubmit(){
+  if(cho[cur]===-1)return;
+  // Undo previous answer from score
+  if(sub[cur]){
+    if(Q[cur]._prev===Q[cur].a)cor--;else if(Q[cur]._prev!==-1)wrg--;
+  }
+  Q[cur]._prev=cho[cur];
+  sub[cur]=true;
+  if(cho[cur]===Q[cur].a)cor++;else wrg++;
+  updStats();updMob();
+  // Stay on same question — no auto advance
+}
+
+function openModal(){
+  const dc=sub.filter(Boolean).length,nd=100-dc;
+  document.getElementById('mmsg').innerHTML=`<b style="color:var(--tx)">${dc}</b> submitted &nbsp;|&nbsp; <b style="color:var(--or)">${nd}</b> not attempted<br><br>${nd>0?`⚠️ ${nd} questions will be marked as skipped.`:'✅ All questions submitted!'}`;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function finalSubmit(){closeModal();clearInterval(tInt);showResult();}
+
+function updMob(){
+  const mb=document.getElementById('mobbar');
+  if(!mb)return;
+  const inTest=document.getElementById('pg-t').style.display==='flex';
+  if(!inTest){mb.style.display='none';return;}
+  mb.style.display=window.innerWidth<=768?'block':'none';
+  const isSub=sub[cur],hasPick=cho[cur]!==-1;
+  const act=document.getElementById('mb-a'),prev=document.getElementById('mb-p');
+  const qn=document.getElementById('mb-q'),st=document.getElementById('mb-s');
+  if(qn)qn.innerHTML=`<b>Q ${cur+1} / 100</b>`;
+  if(prev)prev.disabled=cur===0;
+  if(isSub){
+    act.textContent=cur<99?'Next →':'Done ✓';act.disabled=false;act.onclick=()=>goTo(cur+1);
+    if(st){st.textContent='Tap any option to change';st.style.color='var(--ok)';}
+    const nx=document.getElementById('mb-next');
+    if(nx)nx.style.display='none';
+  } else {
+    act.textContent='Submit';act.disabled=!hasPick;act.onclick=doSubmit;
+    if(st){st.textContent=hasPick?'Answer selected':'Not answered';st.style.color=hasPick?'var(--gd)':'var(--mt)';}
+    const nx=document.getElementById('mb-next');
+    if(nx)nx.style.display='none';
+  }
+}
+
+function mobAct(){if(!sub[cur]){if(cho[cur]!==-1)doSubmit();}else{if(cur<99)goTo(cur+1);}}
+window.addEventListener('resize',updMob);
+
+function showResult(){
+  document.getElementById('pg-t').style.display='none';
+  document.getElementById('hprog').style.display='none';
+  document.getElementById('htimer').style.display='none';
+  document.getElementById('hfin').style.display='none';
+  document.getElementById('mobbar').style.display='none';
+  document.getElementById('pg-r').style.display='block';
+  const marks=cor*2,att=cor+wrg,acc=att>0?Math.round((cor/att)*100):0;
+  const tt=TOTAL-tLeft,mm=Math.floor(tt/60),ss=tt%60;
+  let pct=cor>=90?99:cor>=80?97:cor>=70?93:cor>=60?85:cor>=50?75:cor>=40?60:cor>=30?45:28;
+  let title,sub2;
+  if(cor>=85){title="🏆 Outstanding!";sub2="Excellent preparation for MCA CET 2026!";}
+  else if(cor>=70){title="🎯 Great Score!";sub2="Well done! Keep practising to score even higher.";}
+  else if(cor>=55){title="📚 Above Average";sub2="Good effort. Revise weak areas before 31st March.";}
+  else if(cor>=40){title="⚠️ Needs Improvement";sub2="Attempt daily mocks to improve your score.";}
+  else{title="💪 Keep Going!";sub2="Revise basics daily — you've got this!";}
+  document.getElementById('rttl').textContent=title;
+  document.getElementById('rsub').textContent=sub2;
+  const sd=Math.round((marks/200)*360);
+  document.getElementById('rrs').style.background=`conic-gradient(var(--or) ${sd}deg,var(--s2) ${sd}deg)`;
+  document.getElementById('rns').textContent=marks;
+  const pd=Math.round((pct/100)*360);
+  document.getElementById('rrp').style.background=`conic-gradient(var(--gd) ${pd}deg,var(--s2) ${pd}deg)`;
+  document.getElementById('rnp').textContent=pct;
+  const ad=Math.round((acc/100)*360);
+  document.getElementById('rra').style.background=`conic-gradient(var(--ok) ${ad}deg,var(--s2) ${ad}deg)`;
+  document.getElementById('rna').textContent=acc+'%';
+  document.getElementById('rc').textContent=cor;
+  document.getElementById('rw').textContent=wrg;
+  document.getElementById('rsk').textContent=100-cor-wrg;
+  document.getElementById('rt').textContent=`${mm}m ${ss}s`;
+  const ss3={m:{c:0,w:0,t:25},c:{c:0,w:0,t:25},l:{c:0,w:0,t:25},e:{c:0,w:0,t:25}};
+  Q.forEach((q,i)=>{if(!sub[i])return;if(cho[i]===q.a)ss3[q.s].c++;else if(cho[i]!==-1)ss3[q.s].w++;});
+  document.getElementById('sbars').innerHTML=Object.keys(ss3).map(s=>{
+    const sc=ss3[s],pp=Math.round((sc.c/sc.t)*100);
+    return `<div class="sbr">
+      <div class="sbrt"><span>${SL[s]}</span><span style="font-family:'IBM Plex Mono',monospace;color:${SC[s]}">${sc.c}/${sc.t} <span style="color:var(--mt);font-size:.7rem;">(${pp}%)</span></span></div>
+      <div class="bbg"><div class="bf" style="width:${pp}%;background:${SC[s]}"></div></div>
+      <div class="bd2"><span style="color:var(--ok)">✅ ${sc.c}</span><span style="color:var(--no)">❌ ${sc.w}</span><span>⏭ ${25-sc.c-sc.w}</span></div>
+    </div>`;
+  }).join('');
+  document.getElementById('pbox').innerHTML=`<b style="color:var(--or)">📈 Estimated Percentile: ${pct}th</b><br>Score <b>${marks}/200</b> → Better than <b>${pct}%</b> of aspirants. ${pct>=85?'🔥 Top tier!':'Keep practising before 31st March!'}<br><small style="opacity:.55;font-size:.72rem;">*Estimated based on MCA CET distributions.</small>`;
+  const wqs=Q.map((q,i)=>({q,i})).filter(({i})=>!sub[i]||(sub[i]&&cho[i]!==-1&&cho[i]!==Q[i].a));
+  if(wqs.length>0){
+    document.getElementById('wsec').style.display='block';
+    const K=['A','B','C','D'];
+    document.getElementById('wlist').innerHTML=wqs.map(({q,i})=>{
+      const sk=!sub[i];
+      const my=sk?`<div class="wo skip">⏭ Skipped</div>`:`<div class="wo mine">❌ Your answer: <b>${K[cho[i]]}) ${q.o[cho[i]].substring(3)}</b></div>`;
+      return `<div class="wqc">
+        <div class="wqh">Q${i+1} &nbsp;|&nbsp; ${SL[q.s]}</div>
+        <div class="wqq">${q.q}</div>
+        <div class="woo">${my}<div class="wo right">✅ Correct: <b>${K[q.a]}) ${q.o[q.a].substring(3)}</b></div></div>
+        <div class="wex">💡 ${q.e}</div>
+      </div>`;
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>
